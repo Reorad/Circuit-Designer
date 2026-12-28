@@ -1,17 +1,24 @@
+package logic;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
+
 
 public abstract class  Component {
 
     private  String name;
     private final List<Pin> pins = new ArrayList<>();
+    private float price;
 
 
-    protected Component(String name){this.name=name;}
+    protected Component(String name, float price) {
+        this.name=name;
+        this.price=price;
+    }
 
-    public void addPin(String pinName, PinType ... types){
-        pins.add(new Pin(pinName, this, Set.of(types)));
+    protected void addPin(String pinName, float maxVoltage) {
+        Pin pin = new Pin(pinName, maxVoltage, this);
+        pins.add(pin);
     }
 
     public Pin getPin(String pinName) {
@@ -23,4 +30,7 @@ public abstract class  Component {
         throw new IllegalArgumentException("Invalid Pin");
     }
 
+    public float getPrice() {
+        return price;
+    }
 }
