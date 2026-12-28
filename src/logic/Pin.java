@@ -16,11 +16,20 @@ public class Pin {
     }
 
     public void addType(String type) {
-        types.add(type);
+        this.types.add(type);
     }
 
-    public String getName() { return name; }
-    public Component getOwner() { return owner; }
-    public float getMaxVoltage() { return maxVoltage; }
-    public boolean supports(String type) { return types.contains(type); }
+    public void printTypes(){
+        System.out.print(name + " : ");
+        for (String type : this.types){
+            System.out.print(type + " ");
+        }
+        System.out.println();
+    }
+
+
+    public String getName() { return this.name; }
+    public Component getOwner() { return this.owner; }
+    public float getMaxVoltage() { return this.maxVoltage; }
+    public boolean supports(String type) { return this.types.contains(type); }
 }

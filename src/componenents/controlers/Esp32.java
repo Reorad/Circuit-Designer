@@ -6,6 +6,8 @@ import logic.Pin;
 
 public class Esp32 extends Component {
 
+    private String componentName;
+
     public Esp32(String name) {
         super(name, 35.0f);
 
@@ -27,4 +29,5 @@ public class Esp32 extends Component {
         Pin gnd = getPin("GND");
         gnd.addType("GND");
     }
+
 }

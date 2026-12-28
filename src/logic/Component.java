@@ -21,6 +21,13 @@ public abstract class  Component {
         pins.add(pin);
     }
 
+    public void PrintPinTypes(){
+        System.out.println("Component " + this.name);
+        for (Pin pin : pins){
+            pin.printTypes();
+        }
+    }
+
     public Pin getPin(String pinName) {
         for (Pin pin : pins) {
             if (pin.getName().equals(pinName)) {
