@@ -9,10 +9,15 @@ public class Pin {
     private final float maxVoltage;
     private final Set<String> types = new HashSet<>();
 
-    public Pin(String name, float maxVoltage, Component owner) {
+    private final int row;
+    private final int col;
+
+    public Pin(String name, float maxVoltage, Component owner, int row, int col) {
         this.name = name;
         this.maxVoltage = maxVoltage;
         this.owner = owner;
+        this.row = row;
+        this.col = col;
     }
 
     public void addType(String type) {
@@ -27,9 +32,14 @@ public class Pin {
         System.out.println();
     }
 
+    //Check if a PIN supports a type (GPIO22, PWM, SDA)
+    public boolean supports(String type) { return this.types.contains(type); }
 
     public String getName() { return this.name; }
     public Component getOwner() { return this.owner; }
     public float getMaxVoltage() { return this.maxVoltage; }
-    public boolean supports(String type) { return this.types.contains(type); }
+
+    public int getRow() { return this.row; }
+    public int getCol() { return this.col; }
+
 }
