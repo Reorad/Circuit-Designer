@@ -2,6 +2,8 @@ package ui;
 
 import componenents.controlers.Esp32;
 import componenents.senzors.Bmi160;
+import componenents.senzors.HCSR04;
+import componenents.sources.Battery;
 import logic.Component;
 
 import java.util.List;
@@ -14,7 +16,9 @@ public record Part(String label, String prefix, Function<String, Component> crea
     public static List<Part> all() {
         return List.of(
                 new Part("ESP32", "U", Esp32::new),
-                new Part("BMI160", "S", Bmi160::new)
+                new Part("BMI160", "S", Bmi160::new),
+                new Part("HC-SR04", "S", HCSR04::new),
+                new Part("Battery", "B", Battery::new)
         );
     }
 }

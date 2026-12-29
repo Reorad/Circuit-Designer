@@ -1,5 +1,6 @@
 package ui;
 
+import componenents.sources.Battery;
 import logic.Component;
 import logic.Hole;
 import logic.Layer;
@@ -115,8 +116,10 @@ public class MainWindow extends JFrame {
         parts.addListSelectionListener(e -> {
             if (e.getValueIsAdjusting() || parts.getSelectedValue() == null) return;
             tools.clearSelection();
-            boardPanel.choosePart(parts.getSelectedValue());
-            showInfo("Click the board to place the " + parts.getSelectedValue().label() + ".");
+            Part part = parts.getSelectedValue();
+            if (part.label().equals("Battery")) part = askVoltage(part);
+            boardPanel.choosePart(part);
+            showInfo("Click the board to place the " + part.label() + ".");
         });
 
         tools.add(wireButton);
@@ -150,6 +153,17 @@ public class MainWindow extends JFrame {
         addRow(menu, sideLabel, 0);
         menu.add(Box.createVerticalGlue());
         return menu;
+    }
+
+    // the same battery with the voltage you choose; Cancel keeps the default one
+    private Part askVoltage(Part battery) {
+        JSpinner volts = new JSpinner(new SpinnerNumberModel(5.0, 1.0, 24.0, 0.5));
+        int answer = JOptionPane.showConfirmDialog(this, volts, "Battery voltage (V)",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (answer != JOptionPane.OK_OPTION) return battery;
+
+        float voltage = ((Number) volts.getValue()).floatValue();
+        return new Part("Battery " + voltage + "V", battery.prefix(), name -> new Battery(name, voltage));
     }
 
     private JScrollPane connectionsMenu() {
