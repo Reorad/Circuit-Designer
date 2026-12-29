@@ -14,6 +14,30 @@ public class Wire {
         this.color = color;
     }
 
+    // gets path from a LINE X,Y to another LINE X,Y for mouse it will be fine since HOLE will receive
+    // multiple Holes gotten from mouse event holder
+    public static List<Hole> line(Hole... points) {
+        List<Hole> path = new java.util.ArrayList<>();
+        path.add(points[0]);
+        int r = points[0].row(), c = points[0].col();
+        for (Hole nextPoint : points) {
+            while (r != nextPoint.row() || c != nextPoint.col()) {
+                // columns -> left right
+                if (c < nextPoint.col()) {
+                    c++;                // right
+                } else if (c > nextPoint.col()) {
+                    c--;                // left
+                } else if (r < nextPoint.row()) {
+                    r++;                // down
+                } else {
+                    r--;                // up
+                }
+                path.add(new Hole(r, c));
+            }
+        }
+        return path;
+    }
+
     public Hole startPoint() { return this.path.get(0); }
     public Hole endPoint() { return this.path.get(path.size() - 1); }
 

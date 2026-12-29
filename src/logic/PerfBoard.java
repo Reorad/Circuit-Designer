@@ -20,8 +20,8 @@ public class PerfBoard {
         if(row + c.getHeight() > CompBoard.length || col + c.getWidth() > CompBoard[0].length) return false;
 
         // to not place a componnet on top of a component
-        for(int r=0; r<row + c.getHeight(); r++) {
-            for(int k = 0; k<col + c.getWidth(); k++) {
+        for(int r=row; r<row + c.getHeight(); r++) {
+            for(int k = col; k<col + c.getWidth(); k++) {
                 if(CompBoard[r][k] != null){
                     return false;
                 }
@@ -30,8 +30,8 @@ public class PerfBoard {
 
         // place a component aka mark it
 
-        for(int r=0; r<row + c.getHeight(); r++) {
-            for(int k = 0; k<col + c.getWidth(); k++) {
+        for(int r=row; r<row + c.getHeight(); r++) {
+            for(int k = col; k<col + c.getWidth(); k++) {
                 CompBoard[r][k] = c;
             }
         }
@@ -56,18 +56,20 @@ public class PerfBoard {
                 if (!ConnectionValidator.canConnect(a, b)) {
                     wires.remove(wire);
                     throw new IllegalArgumentException(
-                            "Legatura interzisa: " + a.getName() + " - " + b.getName());
+                            "Not allowed: " + a.getName() + " - " + b.getName());
                 }
             }
         }
     }
 
+    // this gets a wire from a middle of another wire
     public List<Pin> connectedPins(Wire first) {
         List<Wire> net = new ArrayList<>(List.of(first));
-        for (int i = 0; i < net.size(); i++)          // lista crește pe parcurs
+        for (int i = 0; i < net.size(); i++)
             for (Wire w : wires)
                 if (!net.contains(w) && net.get(i).isSolderedTo(w)) net.add(w);
 
+        // unique list
         List<Pin> result = new ArrayList<>();
         for (Wire w : net) {
             for (Hole h : List.of(w.startPoint(), w.endPoint())) {
@@ -76,6 +78,44 @@ public class PerfBoard {
             }
         }
         return result;
+    }
+
+
+    public void print(Layer side) {
+        List<Component> seen = new ArrayList<>();
+        for (int r = 0; r < CompBoard.length; r++) {
+            // get mirror
+            for (int screenCol = 0; screenCol < CompBoard[0].length; screenCol++) {
+                int k ;
+                if(side == Layer.BOTTOM){
+                    k = CompBoard[0].length - 1-screenCol;
+                }
+                else{
+                    k = screenCol;
+                }
+                Component c = CompBoard[r][k];
+                if (c != null && !seen.contains(c))
+                    seen.add(c);
+
+                Pin p = PinBoard[r][k];
+                int wire = wireAt(new Hole(r, k), side);
+                String cell = "  ";
+                if (p != null) cell = "p" + (p.getOwner().getListPins().indexOf(p) + 1);
+                else if (wire > 0) cell = "w" + wire;
+                else if (c != null) cell = "c" + (seen.indexOf(c) + 1);
+
+                System.out.printf("%-3s", cell);
+            }
+            System.out.println();
+        }
+    }
+
+    private int wireAt(Hole h, Layer side) {
+        for (int i = 0; i < wires.size(); i++) {
+            Wire w = wires.get(i);
+            if (w.getLayer() == side && w.getPath().contains(h)) return i + 1;
+        }
+        return 0;
     }
 
 }
