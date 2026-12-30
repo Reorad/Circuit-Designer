@@ -42,6 +42,7 @@ public abstract class  Component {
         throw new IllegalArgumentException("Invalid Pin");
     }
 
+    public String getName() { return name; }
     public float getPrice() {
         return price;
     }
